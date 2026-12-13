@@ -172,7 +172,8 @@ struct SettingsView: View {
                 LabeledContent("Desarrollador", value: "EverFolk Studio")
                 if let contactURL = URL(string: "mailto:contact@everfolkstudio.es") {
                     Link(destination: contactURL) {
-                        LabeledContent("Contacto / DMCA", value: "contact@everfolkstudio.es")
+                        LabeledContent("Contacto", value: "contact@everfolkstudio.es")
+                    LabeledContent("DMCA", value: "copyright@everfolkstudio.es")
                     }
                 }
                 if let privacyURL = URL(string: "https://everfolk-studio.github.io/estadio-tv/privacidad.html") {
