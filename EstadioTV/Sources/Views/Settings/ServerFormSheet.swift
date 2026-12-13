@@ -56,10 +56,12 @@ struct ServerFormSheet: View {
                 Section("Datos del servidor Xtream Codes") {
                     TextField("Nombre (ej. Servidor Principal)", text: $name)
                         .textInputAutocapitalization(.words)
+                        .accessibilityLabel("Nombre del servidor")
                     TextField("URL (ej. https://servidor:8443)", text: $baseURL)
                         .keyboardType(.URL)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
+                        .accessibilityLabel("URL del servidor")
                     if isInsecureExternalHTTP {
                         Label(
                             "Conexión HTTP sin cifrar: tus credenciales viajarán en texto plano fuera de tu red local. Se recomienda https://.",
@@ -71,12 +73,14 @@ struct ServerFormSheet: View {
                     TextField("Usuario", text: $username)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
+                        .accessibilityLabel("Usuario")
                     SecureField(
                         existingServer == nil || identityChanged
                             ? "Contraseña"
                             : "Contraseña (dejar vacío para mantener)",
                         text: $password
                     )
+                    .accessibilityLabel("Contraseña")
                 }
 
                 Section("Reproducción") {
@@ -94,8 +98,16 @@ struct ServerFormSheet: View {
                     }
                 }
             }
-            .navigationTitle(existingServer == nil ? "Añadir servidor" : "Editar servidor")
-            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(.large)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text(existingServer == nil ? "Añadir servidor" : "Editar servidor")
+                        .font(.headline)
+                        .minimumScaleFactor(0.75)
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                }
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancelar") { dismiss() }

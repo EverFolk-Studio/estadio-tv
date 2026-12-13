@@ -131,6 +131,7 @@ struct SettingsView: View {
                         Text(profile.displayName).tag(profile)
                     }
                 }
+                .pickerStyle(.navigationLink)
                 Toggle("Modo Anti-Spoiler (ocultar EPG)", isOn: $bindableStore.isAntiSpoilerEnabled)
                     .tint(EstadioTheme.liveRed)
             } header: {
