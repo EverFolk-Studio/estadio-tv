@@ -1,4 +1,8 @@
 <div align="center">
+  <img src="https://raw.githubusercontent.com/EverFolk-Studio/estadio-tv/main/assets/banner.png" alt="estadio-tv" width="100%" />
+</div>
+
+<div align="center">
   <img src="docs/media/logo-readme.png" alt="Estadio TV Logo" width="128" height="128" style="border-radius: 28px;" />
 
   # Estadio TV
